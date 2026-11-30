@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.16 - 2026-11-30
+
+### Added
+
+- The ledger records each module item's position in the source, so a module's
+  intended order can be compared with Canvas from the ledger alone.
+
 ## 0.8.15 - 2026-11-20
 
 ### Changed

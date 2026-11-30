@@ -61,6 +61,14 @@ def _dependencies(resource: CanvasResource) -> list[list[str]]:
     })]
 
 
+def _source_position(resource: CanvasResource) -> dict:
+    """A module item's position in the source, recorded so a module's
+    intended order can be read from the ledger without the source."""
+    if resource["type"] != "module_item":
+        return {}
+    return {"position": resource["data"].get("position")}
+
+
 def _snapshot_execution_inputs(
         action: Create | Update,
         raw_key: str,
@@ -169,6 +177,10 @@ def deploy_to_canvas(course: Course, timezone: str,
         if entry.get("dependencies") != dependencies:
             entry["dependencies"] = dependencies
             metadata_changed = True
+        for field, value in _source_position(resource).items():
+            if entry.get(field) != value:
+                entry[field] = value
+                metadata_changed = True
     # Keep dependency-triggered work retryable if its producer succeeds but it fails or is interrupted.
     for node in plan.nodes:
         if isinstance(node.action, (Create, Update)):
@@ -226,6 +238,7 @@ def deploy_to_canvas(course: Course, timezone: str,
             "checksum": action.checksum,
             "canvas_info": canvas_info,
             "dependencies": _dependencies(resources[resource_key]),
+            **_source_position(resources[resource_key]),
         }
         with lock:
             writable["resources"][raw_key] = entry
