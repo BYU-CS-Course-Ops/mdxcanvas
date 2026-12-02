@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.17 - 2026-12-02
+
+### Changed
+
+- The Canvas integration tests, which erase the test course, run only when
+  `MDXCANVAS_RUN_CANVAS_TESTS=1` is set as well as `CANVAS_API_TOKEN`.
+
 ## 0.8.15 - 2026-11-20
 
 ### Changed
