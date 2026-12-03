@@ -69,6 +69,13 @@ def parse_float(text):
     return value
 
 
+def parse_number(text):
+    """A whole number stays an int, so its checksum matches what parse_int gave;
+    anything else is a finite float."""
+    value = parse_float(text)
+    return int(value) if value.is_integer() else value
+
+
 def parse_bool(text):
     # Forgiving boolean parser
     if isinstance(text, bool):

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.16 - 2026-12-03
+
+### Fixed
+
+- An assignment group's `weight` accepts a decimal, such as `weight="0.5"`. A whole
+  weight parses as before.
+
 ## 0.8.15 - 2026-11-20
 
 ### Changed
