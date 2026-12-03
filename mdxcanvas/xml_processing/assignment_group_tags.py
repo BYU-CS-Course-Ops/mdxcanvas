@@ -2,7 +2,7 @@ from typing import TypedDict, List
 
 from bs4.element import Tag
 
-from .attributes import Attribute, make_id_list_parser, parse_settings, parse_int
+from .attributes import Attribute, make_id_list_parser, parse_settings, parse_int, parse_number
 from ..resources import ResourceManager, CanvasResource, get_key
 from ..processing_context import get_current_file_str
 
@@ -58,7 +58,7 @@ class AssignmentGroupTagProcessor:
         attribute_fields = [
             Attribute('id', required=True),
             Attribute('name', required=True),
-            Attribute('weight', new_name='group_weight', parser=parse_int),
+            Attribute('weight', new_name='group_weight', parser=parse_number),
             Attribute('never_drop', parser=make_id_list_parser('assignment')),
             Attribute('drop_lowest', parser=parse_int),
             Attribute('drop_highest', parser=parse_int),
