@@ -1,12 +1,5 @@
 # Changelog
 
-## 0.8.17 - 2026-12-02
-
-### Changed
-
-- The Canvas integration tests, which erase the test course, carry the
-  `integration` marker and run only with `pytest -m integration`.
-
 ## 0.8.15 - 2026-11-20
 
 ### Changed
