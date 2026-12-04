@@ -35,6 +35,14 @@ file="mdxcanvas/VERSION"
 mdxcanvas = "mdxcanvas.cli:entry"
 erasecanvas = "mdxcanvas.erasecanvas.main:entry"
 
+[tool.pytest.ini_options]
+# Integration tests erase the test course, so a plain `pytest` skips them.
+# Run them with `pytest -m integration`.
+addopts = "-m 'not integration'"
+markers = [
+    "integration: deploys to the Canvas test course after erasing it; needs CANVAS_API_TOKEN",
+]
+
 [build-system]
 requires = ["poetry-core>=1.0.0", "poetry-version-from-file"]
 build-backend = "poetry.core.masonry.api"

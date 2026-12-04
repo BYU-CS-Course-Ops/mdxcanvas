@@ -10,10 +10,15 @@ from mdxcanvas.erasecanvas.main import main as erasecanvas
 
 CANVAS_API_TOKEN = os.environ.get("CANVAS_API_TOKEN", "")
 
-pytestmark = pytest.mark.skipif(
-    not CANVAS_API_TOKEN,
-    reason="CANVAS_API_TOKEN is required for Canvas integration tests",
-)
+# These tests erase the course in testing_course_info.json before deploying to it,
+# so they run only when asked for: `pytest -m integration`.
+pytestmark = [
+    pytest.mark.integration,
+    pytest.mark.skipif(
+        not CANVAS_API_TOKEN,
+        reason="CANVAS_API_TOKEN is required for Canvas integration tests",
+    ),
+]
 
 
 def _test_canvas_object_update_name(
