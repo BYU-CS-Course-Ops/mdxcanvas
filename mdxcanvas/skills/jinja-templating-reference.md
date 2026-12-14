@@ -50,7 +50,7 @@ Course-info and CLI `--global-args` instead use the configuration loader: `.yaml
 
 ## Paths, includes, and discovery
 
-- `exists`, `read_file`, `glob`, and `load` resolve relative paths against the directory of the MDXCanvas template being rendered. Absolute paths remain absolute. These runtime helpers do not implement Myteam's home-directory expansion.
+- `exists`, `read_file`, `read_markdown`, `glob`, and `load` resolve relative paths against the directory of the MDXCanvas template being rendered. Absolute paths remain absolute. These runtime helpers do not implement Myteam's home-directory expansion.
 - `parent(path)` is purely lexical: it returns the parent string, without opening or resolving the path.
 - `<include path="..." args="..."/>` resolves **both attributes against the containing source file's directory**, not the included template's directory. Inside that included template, helpers use its own directory.
 - Paths stored in data are just strings. `load` does not rebase them to the data file's directory; the eventual consumer determines their meaning.
@@ -92,7 +92,8 @@ These are MDXCanvas helpers, **not Myteam helpers with similar names**.
 | `enumerate(iterable, start=0)` | Python enumerate; `(index, value)` pairs. |
 | `split_list(x)` | Exactly `x.split(';')`: no trimming, no empty-entry removal. |
 | `exists(path)` | Path.exists relative to template directory; true for existing files or directories. |
-| `read_file(f)` | Read text relative to template directory; no rendering. |
+| `read_file(f)` | Read text relative to template directory; no Jinja rendering. |
+| `read_markdown(f)` | Return `(frontmatter, body)`. Missing or incomplete frontmatter returns `({}, full_file_text)`. Frontmatter must be a mapping; Jinja is not rendered. |
 | `glob(*args, **kwargs)` | Forwards to Path.glob; usually `glob(pattern)`. Returns a sorted list of paths relative to template directory. Extra supported options depend on the Python version. |
 | `parent(path)` | `str(Path(path).parent)`. |
 | `load(path)` | Parse a supported data file relative to template directory, optionally rendering its `.jinja` suffix first. |

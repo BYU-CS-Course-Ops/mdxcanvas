@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.17 - 2026-12-14
+
+### Added
+
+- `read_markdown(path)` added to the Jinja environment; it returns the frontmatter (or `{}` if absent) and the body of the file as Markdown text.
+  - Contrast this with `load(path)` which parses `.md` files with `markdowndata`
+
 ## 0.8.16 - 2026-12-03
 
 ### Fixed
