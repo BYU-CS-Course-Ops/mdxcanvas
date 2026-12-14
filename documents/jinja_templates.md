@@ -217,6 +217,7 @@ Every Jinja template has access to the following built-in functions in addition 
 | Function | Description |
 |----------|-------------|
 | `read_file(path)` | Read a file's text content relative to the template's directory |
+| `read_markdown(path)` | Return a Markdown file's YAML frontmatter mapping and body text as a `(frontmatter, body)` pair |
 | `load(path)` | Load and parse a data file (`.json`, `.csv`, `.yaml`, `.md`) relative to the template's directory |
 | `glob(pattern)` | Return a sorted list of file paths matching a glob pattern, relative to the template's directory |
 | `exists(path)` | Return `True` if a file exists relative to the template's directory |
@@ -237,6 +238,17 @@ Every Jinja template has access to the following built-in functions in addition 
   </content>
 </page>
 ```
+
+**Example — reading Markdown metadata and body separately:**
+
+```jinja
+{% set metadata, body = read_markdown('notes/week1.md') %}
+<page title="{{ metadata.get('title', 'Lecture Notes') }}">
+  <content>{{ body }}</content>
+</page>
+```
+
+`read_markdown` recognizes a YAML frontmatter block at the start of the file, opened by a `---` line and closed by a `---` or `...` line. If there is no complete block, it returns an empty mapping and the entire file as the body. Frontmatter must parse to a YAML mapping.
 
 **Example — loading a data file and looping over it:**
 
