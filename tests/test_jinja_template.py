@@ -5,7 +5,26 @@ from textwrap import dedent
 
 import pytest
 
-from mdxcanvas.text_processing.jinja_processing import process_jinja
+from mdxcanvas.text_processing.jinja_processing import _parse_markdown, process_jinja
+
+
+def test_parse_markdown_frontmatter_and_body(tmp_path):
+    path = tmp_path / "page.md"
+    body = "# Content\n\nParagraph.\n"
+    path.write_text(f"---\ntitle: Example\ntags:\n  - one\n---\n{body}")
+
+    frontmatter, parsed_body = _parse_markdown(path)
+
+    assert frontmatter == {"title": "Example", "tags": ["one"]}
+    assert parsed_body == body
+
+
+def test_parse_markdown_without_frontmatter_returns_entire_content(tmp_path):
+    path = tmp_path / "page.md"
+    content = "# Content\n\nNo metadata here.\n"
+    path.write_text(content)
+
+    assert _parse_markdown(path) == ({}, content)
 
 
 def test_split_list(tmp_path):
