@@ -4,8 +4,8 @@
 
 ### Added
 
-- `read_markdown(path)` added to the Jinja environment; it returns the frontmatter (or `{}` if absent) and the body of the file as Markdown text.
-  - Contrast this with `load(path)` which parses `.md` files with `markdowndata`
+- Added the Jinja `read_frontmatter(path)` helper, which returns a Markdown file's YAML frontmatter mapping or `{}` when no complete block is present.
+- `<include>` now omits Markdown YAML frontmatter from included content. `lines` ranges continue to address absolute source-file lines, including frontmatter.
 
 ## 0.8.16 - 2026-12-03
 

@@ -38,7 +38,7 @@ Includes only specific lines from the source file. Use the format `"start:end"` 
 <include path="hello_world.py" lines="1:2" fenced="True" />
 ```
 
-This is useful when including only a portion of a script or document.
+This is useful when including only a portion of a script or document. For Markdown files, line numbers refer to the original source, including any frontmatter lines; frontmatter is omitted from the included content even when the selected range overlaps it.
 
 ### `args` (optional)
 

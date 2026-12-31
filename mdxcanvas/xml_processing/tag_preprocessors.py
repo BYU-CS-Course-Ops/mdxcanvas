@@ -7,6 +7,7 @@ from bs4.element import Tag
 from ..error_helpers import MissingFilesError, format_tag, get_file_path, validate_required_attribute
 from ..our_logging import get_logger
 from ..processing_context import FileContext, get_current_file_str
+from ..text_processing.frontmatter import extract_frontmatter
 from ..resources import ResourceManager, FileData, StrLike, ZipFileData, CanvasResource, get_key
 from ..util import parse_soup_from_xml, to_relative_posix
 from ..xml_processing.attributes import parse_bool
@@ -310,10 +311,23 @@ def make_include_preprocessor(
         with FileContext(imported_file):
             imported_raw_content = imported_file.read_text(encoding='utf-8')
             suffixes = imported_file.suffixes
+            source_lines = imported_raw_content.splitlines(keepends=True)
+            frontmatter_line_count = 0
+            if '.md' in suffixes:
+                _, frontmatter_line_count = extract_frontmatter(imported_raw_content, imported_file)
 
             if lines := tag.get('lines'):
+                # Select by original source line numbers, then discard frontmatter lines.
+                # Keep the existing line-slice newline normalization for files without frontmatter.
+                slice_lines = imported_raw_content.splitlines()
                 grab = _parse_slice(lines)
-                imported_raw_content = '\n'.join(imported_raw_content.splitlines()[grab])
+                selected_indices = range(len(slice_lines))[grab]
+                imported_raw_content = '\n'.join(
+                    line for index, line in enumerate(slice_lines)
+                    if index in selected_indices and index >= frontmatter_line_count
+                )
+            else:
+                imported_raw_content = ''.join(source_lines[frontmatter_line_count:])
 
             if parse_bool(tag.get('fenced', 'false')):
                 suffix = imported_file.suffix.lstrip('.')
