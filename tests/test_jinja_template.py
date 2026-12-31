@@ -5,7 +5,62 @@ from textwrap import dedent
 
 import pytest
 
+from mdxcanvas.main import process_file
+from mdxcanvas.resources import ResourceManager
 from mdxcanvas.text_processing.jinja_processing import process_jinja
+
+
+def test_read_frontmatter_from_jinja(tmp_path):
+    (tmp_path / "page.md").write_text("---\ntitle: Example\n---\nBody text.\n")
+
+    result = process_jinja(
+        "{{ read_frontmatter('page.md')['title'] }}",
+        {},
+        tmp_path,
+    )
+
+    assert result == "Example"
+
+
+def test_read_frontmatter_without_frontmatter_returns_empty_mapping(tmp_path):
+    (tmp_path / "page.md").write_text("# Content\n")
+
+    result = process_jinja("{{ read_frontmatter('page.md') }}", {}, tmp_path)
+
+    assert result == "{}"
+
+
+def test_include_ignores_frontmatter_and_line_slices_use_source_lines(tmp_path):
+    source = tmp_path / "source.md"
+    source.write_text(
+        "---\ntitle: Hidden metadata\n---\n"
+        "First selected line.\nSecond selected line.\nThird selected line.\n"
+        "Not selected.\n"
+    )
+    content = '<page><include path="source.md" lines="2:5" usediv="false"/></page>'
+
+    result = process_file(
+        ResourceManager(), tmp_path, tmp_path, content, [".xml"], {}
+    )
+
+    assert "Hidden metadata" not in result
+    assert "First selected line." in result
+    assert "Second selected line." in result
+    assert "Third selected line." not in result
+    assert "Not selected." not in result
+
+
+def test_include_without_line_selection_ignores_frontmatter(tmp_path):
+    source = tmp_path / "source.md"
+    source.write_text("---\ntitle: Hidden metadata\n---\nBody text.\n")
+    content = '<page><include path="source.md" usediv="false"/></page>'
+
+    result = process_file(
+        ResourceManager(), tmp_path, tmp_path, content, [".xml"], {}
+    )
+
+    assert "Hidden metadata" not in result
+    assert "Body text." in result
 
 
 def test_split_list(tmp_path):

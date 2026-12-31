@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.17 - 2026-12-14
+
+### Added
+
+- Added the Jinja `read_frontmatter(path)` helper, which returns a Markdown file's YAML frontmatter mapping or `{}` when no complete block is present.
+- `<include>` now omits Markdown YAML frontmatter from included content. `lines` ranges continue to address absolute source-file lines, including frontmatter.
+
 ## 0.8.16 - 2026-12-03
 
 ### Fixed

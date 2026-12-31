@@ -11,6 +11,7 @@ from jinja2 import Environment, FileSystemLoader
 
 from ..our_logging import get_logger
 from ..processing_context import get_current_file_str
+from .frontmatter import extract_frontmatter
 
 logger = get_logger()
 
@@ -38,6 +39,12 @@ def _get_args(args_path: Path, global_args: dict) -> dict | list:
         raise NotImplementedError('Args file of type: ' + args_path.suffix)
 
 
+def _read_frontmatter(path: Path) -> dict:
+    """Read YAML frontmatter from a Markdown file, or return an empty mapping."""
+    metadata, _ = extract_frontmatter(path.read_text(), path)
+    return metadata
+
+
 def _render_template(
         template: str,
         global_args: dict,
@@ -62,6 +69,7 @@ def _render_template(
         "glob": lambda *args, **kwargs: list(sorted(str(f.relative_to(parent_folder)) for f in
                                          parent_folder.glob(*args, **kwargs))),
         "parent": lambda path: str(Path(path).parent),
+        "read_frontmatter": lambda f: _read_frontmatter((parent_folder / f).absolute()),
         "load": lambda path: _get_args((parent_folder / path).absolute(), global_args),
         "debug": lambda msg: logger.debug(msg),
         "get_arg": lambda *args: global_args.get(*args),

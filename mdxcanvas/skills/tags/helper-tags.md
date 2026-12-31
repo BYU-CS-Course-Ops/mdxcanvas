@@ -88,7 +88,7 @@ Embeds the content of another file at the point of inclusion. The `path` is rela
 
 ---
 
-`include_filename` defaults false. `lines="10"` means line 10 onward; `10:25` is inclusive. Selection occurs before Jinja/Markdown processing. `usediv` defaults true and adds source-tracking metadata; false is important for fragments whose parent requires direct children (notably quiz questions). `args` resolves beside the including source, not the included template. Only files whose final suffix is `.jinja` use it for Jinja rendering.
+`include_filename` defaults false. `lines="10"` means line 10 onward; `10:25` is inclusive. Line ranges refer to the original source file, including frontmatter lines. For Markdown files, frontmatter is omitted from included output even when the selected range overlaps it. Selection occurs before Jinja/Markdown processing. `usediv` defaults true and adds source-tracking metadata; false is important for fragments whose parent requires direct children (notably quiz questions). `args` resolves beside the including source, not the included template. Only files whose final suffix is `.jinja` use it for Jinja rendering.
 
 ## `<md-page>`
 
